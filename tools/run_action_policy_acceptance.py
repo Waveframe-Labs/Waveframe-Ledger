@@ -214,7 +214,19 @@ class Acceptance:
         self.run("preserved-catalog-release", "git", "diff", "--exit-code", self.report["base"], "--",
                  "tests/fixtures", "schemas", "examples/native_v4_release.py")
         changed_runtime = self.run("runtime-diff", "git", "diff", "--name-only", self.report["base"], "--", "governance_ledger").splitlines()
-        assert set(changed_runtime) <= {"governance_ledger/integrations/guard.py", "governance_ledger/cli.py"}, changed_runtime
+        # Runtime files changed since the issue-25 base, each with its reason.
+        # The guard stays: any future runtime change must be named here with
+        # justification before acceptance can pass.
+        allowed_runtime = {
+            "governance_ledger/integrations/guard.py",  # issue-25 stack
+            "governance_ledger/cli.py",  # issue-25 stack
+            "governance_ledger/action_policy_publication.py",  # WF-007 canonical comparison, PR #34
+            "governance_ledger/customer_policy.py",  # WF-001 operand ambiguity, PR #35
+            "governance_ledger/domain_policy.py",  # WF-007 canonical comparison, PR #34
+            "governance_ledger/policy_translation.py",  # catalog-1 coverage gate, PR #29
+            "governance_ledger/policy_translation_publication.py",  # WF-007 canonical comparison, PR #34
+        }
+        assert set(changed_runtime) <= allowed_runtime, changed_runtime
         self.probe(sys.executable, ROOT, "release-metadata", "check_ledger_release_metadata.py")
         wheel, support = self.build()
         candidate = ["-r", ROOT / "requirements-action-policy-dev.txt"]
