@@ -636,3 +636,25 @@ def test_interpreter_limit_boundaries(kind: str, limit: int, offset: int) -> Non
             "resolutions": len(draft["ambiguities"]),
         }[kind]
         assert expected == count
+
+
+def test_wf001_ambiguity_words_inside_path_operands_are_literal() -> None:
+    """WF-001: docs/sensitive.md must be eligible in every sentence form,
+    while genuine natural-language ambiguity still requires resolution."""
+    from governance_ledger.customer_policy import _interpret_statement
+
+    for text in (
+        "Agents may modify docs/sensitive.md.",
+        "Agents may modify docs/critical.md.",
+        "Agents must not modify docs/sensitive.md.",
+        "Agents may modify files under sensitive/.",
+    ):
+        classification, rules = _interpret_statement(text)
+        assert classification == "enforced", text
+        assert rules, text
+    for text in (
+        "Agents may modify sensitive files.",
+        "Agents should generally avoid editing README.md.",
+    ):
+        classification, _ = _interpret_statement(text)
+        assert classification == "requires_resolution", text
