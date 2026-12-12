@@ -97,9 +97,10 @@ def test_release_version_is_consistent_across_release_metadata() -> None:
 
     assert "## 0.8.0 - 2026-09-04" in changelog
     assert "# Waveframe Ledger v0.8.0 Release Notes" in release_notes
-    assert 'version: "0.9.2"' in citation
+    assert 'version: "0.9.3"' in citation
     assert "## [0.9.2] - Release candidate" in changelog
     assert "## [0.9.1] - 2026-11-03" in changelog
+    assert "# Waveframe Ledger v0.9.3 Release Notes" in release_notes
     assert "# Waveframe Ledger v0.9.2 Release Notes" in release_notes
     assert "# Waveframe Ledger v0.9.1 Release Notes" in release_notes
     assert "date-released:" not in citation

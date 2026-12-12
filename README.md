@@ -135,11 +135,11 @@ v3 evaluation semantics are unchanged. Replace missing grants with a new source
 and authority revision and fresh human review/acceptance. Never reuse an old
 approval for changed grants.
 
-For the repository-policy workflow, install the exact pair once Ledger 0.9.2
+For the repository-policy workflow, install the exact pair once Ledger 0.9.3
 is available on PyPI:
 
 ```text
-python -m pip install --upgrade governance-ledger==0.9.2 waveframe-guard==0.19.1
+python -m pip install --upgrade governance-ledger==0.9.3 waveframe-guard==0.19.1
 python -m pip check
 ```
 

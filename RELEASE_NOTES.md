@@ -1,3 +1,13 @@
+# Waveframe Ledger v0.9.3 Release Notes
+
+Ledger 0.9.3 fixes two defects found by independent red-team mutation
+testing of the signed evaluation package. WF-007: normative artifact
+comparisons now use canonical JSON serialization, so a signed receipt
+mutated from `true` to `1` or `1.0` no longer verifies (PR #34). WF-001:
+ambiguity detection ignores literal path operands, so a path such as
+`docs/sensitive.md` has the same eligibility in every sentence form
+(PR #35).
+
 # Waveframe Ledger v0.9.2 Release Notes
 
 Ledger 0.9.2 packages the catalog-1 source-coverage correction merged in
