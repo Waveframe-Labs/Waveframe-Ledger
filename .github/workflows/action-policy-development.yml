@@ -1,10 +1,10 @@
 name: Action policy catalog acceptance
 
+# Historical release-certification harness: it pins the 0.9.0-era catalog
+# release pair and frozen evidence. It certifies that release, not current
+# main, so it runs on demand against an exact commit. Core CI is
+# governance.yml.
 on:
-  pull_request:
-    branches: [main, feat/issue-17-action-authority-dev, feat/issue-19-compiler-acceptance, feat/issue-21-release-catalog, feat/issue-23-ledger-090]
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       commit:
