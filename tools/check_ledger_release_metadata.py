@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "40e0875ee9a973254bb3a4d0c228cad4fdce2bc0"
 project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 before = tomllib.loads(subprocess.check_output(["git", "show", f"{BASE}:pyproject.toml"], cwd=ROOT).decode())
-before["project"]["version"] = "0.9.3"  # current release; bump with each release
+before["project"]["version"] = "0.9.4"  # current release; bump with each release
 before["project"]["optional-dependencies"]["guard"] = ["waveframe-guard>=0.19.0,<0.20.0"]
 before["tool"]["waveframe"]["guard-compatibility"] = {
-    "status": "pending-release-coordination", "ledger": "0.9.3", "guard": "0.19.1",
+    "status": "pending-release-coordination", "ledger": "0.9.4", "guard": "0.19.1",
     "guard_ledger_requirement": ">=0.9.0,<0.10.0",
     "install_compatibility": "pending", "execution_compatibility": "pending",
 }

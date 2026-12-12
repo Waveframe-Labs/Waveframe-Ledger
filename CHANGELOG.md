@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.4] - 2026-12-12
+
+- WF-004: markdown headings are explicitly non-normative. They remain
+  committed to the source bytes, generate no authority, and no longer
+  block approval. Arbitrary prose is never inferred to be commentary.
+  See PR #40.
+
 ## [0.9.3] - 2026-12-12
 
 - WF-007: normative artifact comparisons use canonical JSON serialization.
