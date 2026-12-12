@@ -74,14 +74,14 @@ def test_built_wheel_advertises_the_planned_guard_extra(
 
 def test_guard_0191_pair_keeps_release_coordination_pending() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert project["project"]["version"] == "0.9.2"
+    assert project["project"]["version"] == "0.9.3"
     assert project["project"]["optional-dependencies"]["guard"] == [
         "waveframe-guard>=0.19.0,<0.20.0"
     ]
     compatibility = project["tool"]["waveframe"]["guard-compatibility"]
     assert compatibility == {
         "status": "pending-release-coordination",
-        "ledger": "0.9.2",
+        "ledger": "0.9.3",
         "guard": "0.19.1",
         "guard_ledger_requirement": ">=0.9.0,<0.10.0",
         "install_compatibility": "pending",
