@@ -536,7 +536,18 @@ def _partition_source(source: bytes) -> list[tuple[int, int]]:
 
 
 def _interpret_statement(text: str) -> tuple[str, list[dict[str, Any]]]:
-    if _AMBIGUOUS.search(text) and _NORMATIVE.search(text):
+    # WF-001: ambiguity words inside a literal path operand (for example
+    # docs/sensitive.md) are part of the operand, not natural-language
+    # modifiers. Scan only the text outside supported-form operands so a
+    # legitimate path has the same eligibility in every sentence form.
+    scannable = text
+    for pattern in (_PREFIX_ALLOW, _PREFIX_DENY, _EXACT_ALLOW, _EXACT_DENY):
+        match = pattern.fullmatch(text)
+        if match:
+            start, end = match.span(1)
+            scannable = text[:start] + text[end:]
+            break
+    if _AMBIGUOUS.search(scannable) and _NORMATIVE.search(text):
         return "requires_resolution", _recover_ambiguous_rules(text)
     return _interpret_supported_statement(text)
 
