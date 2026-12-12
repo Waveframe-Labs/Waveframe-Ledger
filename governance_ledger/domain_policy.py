@@ -26,7 +26,7 @@ from governance_ledger.domain_packs import (
     get_builtin_domain_pack,
     mapping_control_index,
 )
-from governance_ledger.publication_provenance import bytes_sha256, canonical_sha256
+from governance_ledger.publication_provenance import bytes_sha256, canonical_json, canonical_sha256
 from governance_ledger.semantics.compiler import build_semantic_commit_bundle
 from governance_ledger.semantics.preview import build_governance_impact_preview
 
@@ -602,7 +602,7 @@ def _validate_authority_bundle_v2(bundle: dict[str, Any]) -> dict[str, Any]:
         committed_by=semantic["committed_by"],
         committed_at=semantic["committed_at"],
     )
-    if semantic != expected_semantic:
+    if canonical_json(semantic) != canonical_json(expected_semantic):
         raise ValueError("semantic commit is not the deterministic result of the bound Constraint IR")
     _validate_compiled_authority_contract_v2(compiled)
     expected_compiled = _compile_domain_contract_v2(
@@ -622,7 +622,7 @@ def _validate_authority_bundle_v2(bundle: dict[str, Any]) -> dict[str, Any]:
         compiler_input=compiler_input,
         compiled_contract=expected_compiled,
     )
-    if compiled != expected_compiled:
+    if canonical_json(compiled) != canonical_json(expected_compiled):
         raise ValueError("compiled contract is not the deterministic lowering of the semantic commit")
     expected_provenance = {
         "interpretation_id": draft["interpretation_id"],
@@ -644,7 +644,7 @@ def _validate_authority_bundle_v2(bundle: dict[str, Any]) -> dict[str, Any]:
         "approval_record_hash": approval["approval_record_hash"],
         "publication_manifest_hash": canonical_sha256(manifest),
     }
-    if provenance != expected_provenance:
+    if canonical_json(provenance) != canonical_json(expected_provenance):
         raise ValueError("authority_bundle.v2 provenance bindings are inconsistent")
     if semantic["source_hash"] != source["snapshot_hash"]:
         raise ValueError("semantic commit does not bind the exact source")

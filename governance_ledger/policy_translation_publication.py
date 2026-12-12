@@ -50,7 +50,7 @@ from governance_ledger.policy_translation import (
     resolve_policy_translation_capability_catalog,
     validate_policy_translation_proposal,
 )
-from governance_ledger.publication_provenance import bytes_sha256, canonical_sha256
+from governance_ledger.publication_provenance import bytes_sha256, canonical_json, canonical_sha256
 from governance_ledger.semantics.compiler import build_semantic_commit_bundle
 from governance_ledger.semantics.preview import build_governance_impact_preview
 
@@ -652,7 +652,7 @@ def validate_publication_receipt_v3(
         bundle["publication_manifest"]["published_by"],
         bundle["publication_manifest"]["published_at"],
     )
-    if receipt != expected:
+    if canonical_json(receipt) != canonical_json(expected):
         raise ValueError("publication_receipt.v3 is inconsistent with authority_bundle.v3")
     return {
         **status,

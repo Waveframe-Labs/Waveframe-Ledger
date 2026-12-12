@@ -14,7 +14,7 @@ from governance_ledger.authority_contract import compute_contract_hash
 from governance_ledger.constraint_ir import artifact_hash, validate_runtime_fact_compatibility
 from governance_ledger.domain_packs import get_builtin_domain_pack, resolve_action_pack_provenance
 from governance_ledger.domain_policy import _build_ir, _pack_ref
-from governance_ledger.publication_provenance import canonical_sha256
+from governance_ledger.publication_provenance import canonical_json, canonical_sha256
 from governance_ledger.semantics.compiler import build_semantic_commit_bundle
 
 BUNDLE_SCHEMA = "authority_bundle.v4"
@@ -221,7 +221,7 @@ def validate_authority_bundle_v4(bundle):
             committed_by=semantic["committed_by"], committed_at=semantic["committed_at"],
             publication_id=manifest["publication_id"], published_by=manifest["published_by"],
             published_at=manifest["published_at"], raw_output=compiled["compiler_output"])
-        if bundle != expected:
+        if canonical_json(bundle) != canonical_json(expected):
             raise ValueError("v4 bundle differs from independent source/confirmation reconstruction")
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError("malformed native v4 bundle") from exc
@@ -231,6 +231,6 @@ def validate_authority_bundle_v4(bundle):
 
 def validate_publication_receipt_v4(bundle, receipt):
     status = validate_authority_bundle_v4(bundle)
-    if receipt != _receipt(bundle):
+    if canonical_json(receipt) != canonical_json(_receipt(bundle)):
         raise ValueError("v4 receipt is inconsistent with native v4 bundle")
     return {**status, "schema_version": RECEIPT_SCHEMA, "receipt_hash": receipt["receipt_hash"]}
