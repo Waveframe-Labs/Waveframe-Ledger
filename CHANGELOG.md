@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.3] - 2026-12-12
+
+- WF-007: normative artifact comparisons use canonical JSON serialization.
+  A signed receipt mutated from `true` to `1` or `1.0` no longer verifies.
+  Found by independent red-team mutation testing (2,150 mutations, one
+  acceptance). See PR #34.
+- WF-001: ambiguity detection ignores literal path operands, so
+  `docs/sensitive.md` has the same eligibility in every sentence form.
+  See PR #35.
+
 ## [0.9.2] - Release candidate
 
 - Gate new catalog-1 approval and issuance on complete coverage by the installed
