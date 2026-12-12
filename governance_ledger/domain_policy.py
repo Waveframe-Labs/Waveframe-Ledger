@@ -128,7 +128,11 @@ def interpret_policy_with_domain_pack(
             "end_byte": source_statement["end_byte"],
             "statement_bytes_base64": source_statement["statement_bytes_base64"],
             "statement_hash": source_statement["statement_hash"],
-            "classification": "direct" if direct_constraints else "pending",
+            "classification": (
+                "direct" if direct_constraints
+                else "non_normative" if exact[source_statement["start_byte"]:source_statement["end_byte"]].decode("utf-8").lstrip().startswith("#")
+                else "pending"
+            ),
             "available_mapping_control_ids": [] if direct_constraints else control_ids,
             "decision_hash": None,
         }

@@ -1870,7 +1870,7 @@ def _repository_translation_blockers(draft: dict[str, Any]) -> list[dict[str, An
         return []
     blockers = []
     for index, statement in enumerate(draft["source_statements"], start=1):
-        if statement["classification"] != "direct":
+        if statement["classification"] not in {"direct", "non_normative"}:
             blockers.append({
                 "clause_index": index,
                 "start_byte": statement["start_byte"],

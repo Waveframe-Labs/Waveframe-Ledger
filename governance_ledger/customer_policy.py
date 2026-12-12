@@ -536,6 +536,11 @@ def _partition_source(source: bytes) -> list[tuple[int, int]]:
 
 
 def _interpret_statement(text: str) -> tuple[str, list[dict[str, Any]]]:
+    # WF-004: markdown headings are explicitly non-normative. They remain
+    # committed to the source bytes and generate no authority. Arbitrary
+    # prose is never inferred to be commentary.
+    if text.lstrip().startswith("#"):
+        return "non_normative", []
     # WF-001: ambiguity words inside a literal path operand (for example
     # docs/sensitive.md) are part of the operand, not natural-language
     # modifiers. Scan only the text outside supported-form operands so a
