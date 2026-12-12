@@ -1,4 +1,10 @@
-# Waveframe Ledger v0.9.3 Release Notes
+# Waveframe Ledger v0.9.4 Release Notes
+
+Ledger 0.9.4 makes markdown headings explicitly non-normative: committed
+to the source bytes, generating no authority, no longer blocking
+approval. Arbitrary prose is never inferred to be commentary.
+
+## 0.9.3
 
 Ledger 0.9.3 fixes two defects found by independent red-team mutation
 testing of the signed evaluation package. WF-007: normative artifact
