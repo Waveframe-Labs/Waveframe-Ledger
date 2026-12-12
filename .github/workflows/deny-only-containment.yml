@@ -1,8 +1,8 @@
 name: Deny-only containment acceptance
 
+# Historical containment certification pinned to Ledger PR 27 and Guard
+# PR 69 heads. On demand against exact commits; not a gate on current main.
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
     inputs:
       ledger_commit:
