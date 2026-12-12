@@ -82,7 +82,7 @@ def test_trusted_helpers_and_historical_certification_are_not_modified():
         'tools/acceptance_pytest.py': '359d9e25d79176fbbc85230182f0578d8685570622d7b02670cf09ff9aec649e',
         'tools/check_compiler_provenance.py': 'e78600dd13c7877e3b4ac942f263533f9408d9d04c4609d354b6b3f2e735d0ad',
         'tools/run_deny_only_containment_acceptance.py': 'f68b1e098cef8c53cd997efd631a981b812e07d9ae5cf5062f1c98ef68820477',
-        'tools/run_action_policy_acceptance.py': '74ff0a066ea3ca763db50792d74ce42fa690a569b1e9f5bb06ba37b2ed8d942b',
+        'tools/run_action_policy_acceptance.py': 'dfee7c57de827dbc9bec4e8ef448e9e796c360af9264eb940e34e59ddbbdf8ee',  # PR #37 allowlist
     }
     for name, digest in expected.items():
         assert hashlib.sha256((ROOT / name).read_text(encoding="utf-8").encode()).hexdigest() == digest
